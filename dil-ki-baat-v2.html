@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dil ki baat 💌</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ff9a9e, #fecfef);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .card {
+    background: rgba(255,255,255,0.92);
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    max-width: 440px;
+    width: 90%;
+    position: relative;
+    z-index: 2;
+    animation: pop 0.5s ease;
+  }
+  @keyframes pop {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  h1 {
+    font-size: 1.6rem;
+    color: #b83b5e;
+    margin-bottom: 6px;
+  }
+  p.sub {
+    color: #6a2c3e;
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+  }
+  .progress {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f3c1cb;
+    transition: background 0.3s;
+  }
+  .dot.active { background: #ff6b81; }
+  .btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    position: relative;
+    min-height: 60px;
+  }
+  button {
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .yesBtn {
+    background: #ff6b81;
+    color: white;
+    box-shadow: 0 6px 15px rgba(255,107,129,0.4);
+  }
+  .yesBtn:hover { transform: scale(1.08); }
+  .noBtn {
+    background: #ddd;
+    color: #555;
+  }
+  .hearts {
+    position: fixed;
+    top: -10%;
+    font-size: 1.5rem;
+    animation: fall linear forwards;
+    z-index: 1;
+    pointer-events: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+  }
+  #finalScreen {
+    display: none;
+  }
+  #finalScreen h1 { font-size: 1.8rem; }
+  .heartbeat {
+    font-size: 3rem;
+    animation: beat 1s infinite;
+    margin-bottom: 10px;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    40% { transform: scale(1); }
+  }
+  .bgheart {
+    position: fixed;
+    bottom: -10%;
+    font-size: 1.2rem;
+    opacity: 0.5;
+    animation: floatUp linear infinite;
+    z-index: 0;
+    pointer-events: none;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+  }
+  input[type="text"] {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid #f3c1cb;
+    font-size: 1rem;
+    width: 80%;
+    text-align: center;
+    outline: none;
+    margin-bottom: 20px;
+  }
+  input[type="text"]:focus { border-color: #ff6b81; }
+</style>
+</head>
+<body>
+
+<div class="card" id="q1">
+  <div class="progress">
+    <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+  <h1>Suno zara... 🙈</h1>
+  <p class="sub">Ek baat kehni thi, sunoge?</p>
+  <div class="btns">
+    <button class="yesBtn" onclick="goTo('q2')">Haan bolo</button>
+    <button class="noBtn" id="noBtn1">Nahi</button>
+  </div>
+</div>
+
+<div class="card" id="q2" style="display:none;">
+  <div class="progress">
+    <div class="dot"></div><div class="dot active"></div><div class="dot"></div>
+  </div>
+  <h1>Achha ek sach batao 😳</h1>
+  <p class="sub">Kya tumhe bhi mera khayal aata hai kabhi kabhi?</p>
+  <div class="btns">
+    <button class="yesBtn" onclick="goTo('q3')">Haan aata hai</button>
+    <button class="noBtn" id="noBtn2">Nahi</button>
+  </div>
+</div>
+
+<div class="card" id="q3" style="display:none;">
+  <div class="progress">
+    <div class="dot"></div><div class="dot"></div><div class="dot active"></div>
+  </div>
+  <h1>Toh final sawaal... ❤️</h1>
+  <p class="sub">Kya tum mujhe pasand karte/karti ho?</p>
+  <div class="btns">
+    <button class="yesBtn" onclick="sayYes()">Haan ❤️</button>
+    <button class="noBtn" id="noBtn3">Nahi</button>
+  </div>
+</div>
+
+<div class="card" id="finalScreen">
+  <div class="heartbeat">❤️</div>
+  <h1>Yayy! Tumne bhi haan kar di! 🥰</h1>
+  <p class="sub">Ab bata bhi do, naam kya likhun is pal pe?</p>
+  <input type="text" id="nameInput" placeholder="Tumhara naam...">
+  <br>
+  <button class="yesBtn" onclick="showFinalMsg()">Confirm 💌</button>
+  <div id="finalMsg" style="margin-top:20px; font-size:1.1rem; color:#b83b5e; font-weight:bold;"></div>
+</div>
+
+<script>
+  function setupDodge(btn) {
+    function dodge() {
+      const btnW = btn.offsetWidth;
+      const btnH = btn.offsetHeight;
+      const maxX = window.innerWidth - btnW - 20;
+      const maxY = window.innerHeight - btnH - 20;
+      const randX = Math.random() * maxX;
+      const randY = Math.random() * maxY;
+      btn.style.position = 'fixed';
+      btn.style.left = randX + 'px';
+      btn.style.top = randY + 'px';
+      btn.style.zIndex = 10;
+    }
+    btn.addEventListener('mouseenter', dodge);
+    btn.addEventListener('click', dodge);
+    btn.addEventListener('touchstart', function(e){ e.preventDefault(); dodge(); });
+  }
+
+  ['noBtn1','noBtn2','noBtn3'].forEach(id => setupDodge(document.getElementById(id)));
+
+  function goTo(id) {
+    document.querySelectorAll('.card').forEach(c => { if (c.id !== 'finalScreen') c.style.display = 'none'; });
+    document.getElementById(id).style.display = 'block';
+  }
+
+  function sayYes() {
+    document.getElementById('q3').style.display = 'none';
+    document.getElementById('finalScreen').style.display = 'block';
+    heartRain();
+  }
+
+  function showFinalMsg() {
+    const name = document.getElementById('nameInput').value.trim();
+    const msg = name ? `${name}, tumhare "haan" ka intezaar tha 💕` : "Tumhare haan ka intezaar tha 💕";
+    document.getElementById('finalMsg').innerText = msg;
+    heartRain();
+  }
+
+  function heartRain() {
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('div');
+        heart.className = 'hearts';
+        heart.innerText = ['❤️','💕','💖','💗'][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+        heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, i * 60);
+    }
+  }
+
+  // gentle floating hearts in background continuously
+  function bgHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'bgheart';
+    heart.innerText = ['❤️','💗','💞'][Math.floor(Math.random()*3)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 13000);
+  }
+  setInterval(bgHeart, 1200);
+</script>
+
+</body>
+</html>
